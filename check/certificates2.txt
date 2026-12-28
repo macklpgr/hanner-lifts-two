@@ -1,0 +1,5 @@
+cube1: cells 141, unsubdivided base faces 60, certified bound 141, surplus 0, least value on 60 random r 141
+cube4: cells 159, unsubdivided base faces 60, certified bound 159, surplus 18, least value on 60 random r 159
+prism: cells 143, unsubdivided base faces 62, certified bound 143, surplus 0, least value on 60 random r 143
+bip: cells 143, unsubdivided base faces 62, certified bound 143, surplus 0, least value on 60 random r 143
+PASS

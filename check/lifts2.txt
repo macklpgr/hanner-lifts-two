@@ -1,0 +1,24 @@
+cube with 3 positive edges: (a, l, Gamma, g) = [(3, 1, 13, 5)]
+cube with 4 positive edges: (a, l, Gamma, g) = [(4, 2, 0, 9)]
+square: 300 polytopes of dimension 4, only (a) 0, only (b) 10, both 290, neither 0
+   least N under (a) or (b): 81, bound 81, reached 25 times; least N otherwise: None
+   cases with q = 2 and a + 3 Gamma <= 2q + 3l, as (a, l, Gamma, g): []
+cube: 120 polytopes of dimension 5, only (a) 0, only (b) 66, both 54, neither 0
+   least N under (a) or (b): 315, bound 243, reached 0 times; least N otherwise: None
+   cases with q = 2 and a + 3 Gamma <= 2q + 3l, as (a, l, Gamma, g): [(4, 2, 0, 9)]
+octahedron: 120 polytopes of dimension 5, only (a) 0, only (b) 62, both 58, neither 0
+   least N under (a) or (b): 243, bound 243, reached 3 times; least N otherwise: None
+   cases with q = 2 and a + 3 Gamma <= 2q + 3l, as (a, l, Gamma, g): []
+4-cube: 14 polytopes of dimension 6, only (a) 3, only (b) 2, both 5, neither 4
+   least N under (a) or (b): 1621, bound 729, reached 0 times; least N otherwise: 3037
+   cases with q = 2 and a + 3 Gamma <= 2q + 3l, as (a, l, Gamma, g): [(4, 2, 0, 9)]
+cross-polytope: 14 polytopes of dimension 6, only (a) 0, only (b) 2, both 6, neither 6
+   least N under (a) or (b): 741, bound 729, reached 0 times; least N otherwise: 1177
+   cases with q = 2 and a + 3 Gamma <= 2q + 3l, as (a, l, Gamma, g): []
+prism: 14 polytopes of dimension 6, only (a) 7, only (b) 2, both 0, neither 5
+   least N under (a) or (b): 1317, bound 729, reached 0 times; least N otherwise: 1753
+   cases with q = 2 and a + 3 Gamma <= 2q + 3l, as (a, l, Gamma, g): []
+bipyramid: 14 polytopes of dimension 6, only (a) 3, only (b) 0, both 6, neither 5
+   least N under (a) or (b): 849, bound 729, reached 0 times; least N otherwise: 1717
+   cases with q = 2 and a + 3 Gamma <= 2q + 3l, as (a, l, Gamma, g): []
+PASS

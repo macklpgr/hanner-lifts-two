@@ -1,0 +1,3 @@
+5680 families on three letters, exceptions (q, a, l, positive facets, range): {(2, 3, 1, 4, 'Gamma from 1 to 1'): 12, (2, 4, 2, 4, 'Gamma from 0 to 2'): 3}
+numbers (q, a, l, bound for Gamma) not settled by the numerical bounds: [(2, 3, 1, 1), (2, 4, 0, 0), (2, 4, 1, 0), (2, 4, 2, 0), (3, 6, 3, 3)]
+PASS

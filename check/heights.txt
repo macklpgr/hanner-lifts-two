@@ -1,0 +1,7 @@
+4-cube: 40 lifts Q, least 3D - 2g = 0, least surplus in the contact estimate 0
+   3 six-polytopes P over it, least number of faces 1597, bound 729
+prism: 40 lifts Q, least 3D - 2g = 0, least surplus in the contact estimate 0
+   3 six-polytopes P over it, least number of faces 1045, bound 729
+bipyramid: 40 lifts Q, least 3D - 2g = 0, least surplus in the contact estimate 0
+   3 six-polytopes P over it, least number of faces 733, bound 729
+PASS

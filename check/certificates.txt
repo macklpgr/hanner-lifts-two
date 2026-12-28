@@ -1,0 +1,4 @@
+cube1 cells 141 rows 785 covers 406 fixed 48 shared 60 bound 141/1
+cube4 cells 159 rows 807 covers 472 fixed 48 shared 60 bound 159/1
+prism cells 143 rows 761 covers 424 fixed 42 shared 62 bound 143/1
+bip cells 143 rows 747 covers 422 fixed 38 shared 62 bound 143/1

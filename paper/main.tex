@@ -1,0 +1,367 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{000000}
+\definecolor{charcoal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Two-dimensional lifts of Hanner polytopes with segments over the vertices},
+ pdfauthor={Mack Grenfell},
+ pdfsubject={Face counts, projections and Kalai's conjecture},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Two-dimensional lifts of Hanner polytopes with segments over the vertices}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{charcoal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.1em#1}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\large\bfseries\color{charcoal}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.5ex plus .4ex minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000\raggedbottom
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\linespread{1.065}\newcommand{\car}{\operatorname{car}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\0}{\varnothing}
+\begin{document}
+\color{ink}\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{21}{25}\selectfont\bfseries Two-dimensional lifts of Hanner polytopes\\with segments over the vertices\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 28 December 2026}\par}
+\endgroup\vspace{11pt}
+\noindent
+\begingroup\small\textbf{Abstract.}
+Suppose a linear projection with two-dimensional kernel maps a centrally symmetric $d$-polytope $P$ onto a Hanner polytope $K$. Kalai's $3^d$ conjecture predicts that $P$ has at least $3^d$ nonempty faces. We prove this if the preimage of every nonempty face $S$ of $K$ of codimension at least three has dimension $\dim S+1$. Then the fibers over the vertices are segments, and polygons may first occur over any set of ridges and facets. We also prove it if the fibers over the vertices are parallel segments, their images along the common direction lie on the graph of an affine function, and the image of $P$ has points on both sides of this graph over at most one pair of opposite facets of $K$. For arbitrary two-dimensional fibers the question stays open. The proofs count the cells of two roofs, one over the other, and bound ranks of incidence matrices over the field of two elements. One step for $\dim K=4$ uses four integer certificates, which two programs check.
+\par\endgroup
+
+\section{Introduction}\label{intro}
+Write $N(P)$ for the number of nonempty faces of a polytope $P$, including $P$. Kalai \cite{kalai} conjectured that $N(P)\ge3^d$ for every centrally symmetric $d$-polytope. This is known for $d\le4$ \cite{swz} and for $d=5$ \cite{kit,dl}, and it is open for $d\ge6$. Hanner polytopes attain the bound. They are built from centered segments by Cartesian products and free sums $A\oplus B=\operatorname{conv}((A,0)\cup(0,B))$.
+
+In \cite{hl} we proved that a centrally symmetric $d$-polytope that projects along a line onto a Hanner polytope has at least $3^d$ nonempty faces, with no condition on the fibers. Here we study projections with a two-dimensional kernel. The fibers are now points, segments and polygons, and we need conditions on them. For a nonempty face $S$ of the image let $P_S$ be its full preimage in $P$.
+
+\begin{theorem}\label{ridges}
+Let $P$ be a centrally symmetric $(b+2)$-polytope that projects onto a Hanner polytope $K$ of dimension $b\ge4$. Suppose that $\dim P_S=\dim S+1$ for every nonempty face $S$ of $K$ of codimension at least three. Then
+\[
+                           N(P)\ge9N(K)=3^{b+2}.
+\]
+\end{theorem}
+For $b\le3$ the bound holds without a condition, by the known cases $d\le5$. The condition says that the fibers over the relative interior of such a face are nondegenerate segments. Over ridges and facets they may be segments or polygons, in any pattern. Equality is attained by $P=(K\oplus[-1,1])\times[-1,1]$, projected to the span of $K$. There all proper faces satisfy $\dim P_S=\dim S+1$.
+
+If the fibers over all vertices of $K$ are nondegenerate segments parallel to a line $L$, then $Q=P/L$ projects onto $K$ along a line, and there is exactly one point $q_v$ of $Q$ over each vertex $v$ of $K$. We say that $Q$ has a \emph{flat section} if some affine function on the span of $K$ has all $q_v$ on its graph. The section is then linear and lies in $Q$.
+
+\begin{theorem}\label{parallel}
+Let $P$ be a centrally symmetric $(b+2)$-polytope that projects onto a Hanner polytope $K$ of dimension $b\ge1$. Suppose that the fibers over the vertices of $K$ are nondegenerate segments parallel to one line $L$, and that $Q=P/L$ has a flat section. Suppose further that at least one of the following holds.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item[\textup{(a)}] There is at most one pair of opposite facets $F,-F$ of $K$ such that $Q$ has points over $F$ on both sides of the section.
+\item[\textup{(b)}] Every face $S$ of $K$ with $\dim P_S=\dim S+2$ has codimension at most two.
+\end{enumerate}
+Then $N(P)\ge9N(K)=3^{b+2}$.
+\end{theorem}
+In (a) there is no condition on the number of facets over which $Q$ has points on one side only, or on the smaller faces with polygons as fibers. The flat section exists automatically if $K$ is a cross-polytope.
+
+Related results for kernels of dimension two are known. In \cite{fp} the bound is proved whenever the fibers over all vertices of a Hanner polytope are polygons, and in \cite{hl} it is proved for fibers that are rectangles or segments with two fixed axes.
+
+\paragraph{What stays open.} We do not know whether $N(P)\ge3^{b+2}$ for every centrally symmetric $(b+2)$-polytope that projects onto a Hanner polytope of dimension $b\ge4$. The theorems leave out, for example, projections with a point as the fiber over some vertex, and most projections with polygons as fibers over faces of codimension three or more.
+
+\paragraph{Method.} We project in two steps, $P\to Q\to K$, and count the cells of the two upper roofs (Section~\ref{two}). The count reduces the claim to an inequality between the excess of the two roofs and the number of cells of the first roof that contain no vertex of $K$. If $Q$ has a flat section, then these are the cells at positive height, and Section~\ref{positive} counts them. Sections~\ref{one} and~\ref{codim2} prove Theorem~\ref{parallel}. In Section~\ref{four} we show that the condition of Theorem~\ref{ridges} gives a flat section if $b\ge5$, and we treat the remaining case $b=4$.
+
+\section{Two roofs}\label{two}
+\paragraph{One projection along a line.} We use the notation and three facts of \cite{hl}. Let $R$ be a centrally symmetric polytope that projects along a line onto a polytope $M$. Center both at zero and write
+\[
+ R=\{(x,t):x\in M,\ -r(-x)\le t\le r(x)\}.
+\]
+The \emph{upper roof} $r$ is concave and piecewise affine. Its domains of affinity and their faces form a polytopal subdivision $\Sigma$ of $M$. The nonempty members of $\Sigma$ are called cells, and they correspond to the faces of $R$ that are exposed by an objective with positive vertical coefficient, the \emph{upper} faces. Negation gives the \emph{lower} faces. The remaining proper faces are among the \emph{horizontal} faces $R_S$, the full preimages of the faces $S$ of $M$. A face that is both upper and lower is horizontal. The \emph{carrier} $\car C$ of a cell is the least face of $M$ that contains it, and $m_S$ is the number of cells with carrier $S$. A nonempty face of $M$ is a \emph{point face} if all fibers over it are points. The point faces are closed under negation and under passing to nonempty faces, and each of them is a cell. By \cite[(2),(3)]{hl}, all $m_S$ are odd and
+\begin{equation}\label{count}
+ N(R)=N(M)+2\Big(\sum_{S}m_S-\#\{\text{point faces}\}\Big).
+\end{equation}
+Here and below sums over $S$ run over nonempty faces. For faces $X,Y$ write $X\vee Y$ for the least face that contains both. For cells $C,C'$ put $A_{CC'}=1$ if $\car C\vee\car C'=M$ and no cell contains both $C$ and $C'$, and $A_{CC'}=0$ otherwise. By \cite[(5)]{hl},
+\begin{equation}\label{rank}
+ \rank_{\mathbb F_2}A=\sum_S(m_S-1).
+\end{equation}
+Finally, a Hanner polytope $K$ satisfies, for nonempty faces $F,G$,
+\begin{equation}\label{hanner}
+ F\vee G=K\quad\Longleftrightarrow\quad F\cap(-G)\ne\0 .
+\end{equation}
+
+\begin{lemma}\label{exact}
+Let $J$ be a set of point faces of $M$, closed under negation and under passing to nonempty faces. Suppose that $X\cap(-Y)\ne\0$ whenever $X,Y\in J$ and $X\vee Y=M$. Then $|J|\le\sum_S(m_S-1)$. In particular $N(R)\ge3N(M)$ if this holds for the set of all point faces.
+\end{lemma}
+\begin{proof}
+Let $X,Y\in J$. If $X\cap(-Y)\ne\0$, then the lifts of $X$ and $Y$ contain antipodal points of $R$. No proper face of $R$ or of $M$ contains antipodal points, since their midpoint is the center. Hence $X\vee Y=M$, no cell contains both, and $A_{XY}=1$. If $X\cap(-Y)=\0$ then $X\vee Y\ne M$ and $A_{XY}=0$. So the block of $A$ on $J$ is $[\one_{X\cap(-Y)\ne\0}]$. Let $E_{XY}=\one_{X\subseteq Y}$ on $J$. The number of nonempty faces of $X\cap(-Y)$ is odd or zero, so up to the permutation $Y\mapsto-Y$ of the columns this block is $E^\top E$ over $\mathbb F_2$. It is invertible because $E$ is unitriangular. Now use \eqref{rank}, and \eqref{count} for the last claim.
+\end{proof}
+
+\paragraph{Two projections.} Let $P$ and $K$ be as in Theorem~\ref{parallel}, but do not assume a flat section or (a) or (b). So the fibers over the vertices of $K$ are nondegenerate segments parallel to $L$, and $Q=P/L$. We have projections along lines $P\to Q$ and $Q\to K$. Let $\Sigma$, $m_S$ and $\car$ refer to $Q\to K$. By \cite[Theorem~1]{hl} the number
+\begin{equation}\label{D}
+ D=\tfrac12\big(N(Q)-3N(K)\big)=\sum_S(m_S-1)-\#\{\text{point faces of }K\}
+\end{equation}
+is nonnegative. The second expression comes from \eqref{count}. Let $d$ be the sum $\sum(m-1)$ for the projection $P\to Q$, over all nonempty faces of $Q$. Let $W$ be the set of cells of $\Sigma$ that contain no vertex of $K$, and let $W_0\subseteq W$ consist of those whose lifts to $Q$ are point faces of $P\to Q$. Put
+\[
+ g=|W|,\qquad g_0=|W_0|,\qquad s=g-g_0 .
+\]
+We use the same letter for a cell of $\Sigma$ and for its lift, an upper face of $Q$. Both $W$ and $W_0$ are closed under passing to nonempty faces.
+
+\begin{lemma}\label{reduce}
+The point faces of $P\to Q$ are the members of $W_0$ and of $-W_0$, and these two sets are disjoint. Moreover
+\[
+ N(P)=9N(K)+6D+2d-4g_0 .
+\]
+Hence $N(P)\ge9N(K)$ if $g_0=0$, and in general if
+\begin{equation}\label{goal}
+ 3D+d+2s\ge2g .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The fiber of $P\to Q$ over the point $q_v$ over a vertex $v$ of $K$ is a nondegenerate segment. So a point face $X$ of $P\to Q$ contains no $q_v$. It is not horizontal for $Q\to K$, since every horizontal face contains some $q_v$. Hence $X$ is either upper or lower and not both, and up to sign it belongs to $W$. By \eqref{count}, $N(P)=3N(Q)+2d-2\cdot2g_0$, and $N(Q)=3N(K)+2D$.
+\end{proof}
+
+\begin{lemma}\label{active}
+Suppose that $W_0\ne\0$. Call a pair $S,-S$ of proper faces of $K$ active if both $S$ and $-S$ contain a member of $W_0$. For each active pair, one of the horizontal faces $Q_S,Q_{-S}$ carries at least three upper cells of $P\to Q$, and so do $Q$ and every horizontal face that contains such a face. In particular
+\[
+                       d\ge2+2\,\#\{\text{active pairs}\}.
+\]
+\end{lemma}
+\begin{proof}
+Let $S$ contain $X\in W_0$ and let $-S$ contain $Y\in W_0$. Then $X$ and $-Y$ are faces of $Q_S$. Let $G$ be the least face of $Q$ that contains them. If $G$ were an upper face, then its face $-Y$ would be upper as well as lower, and so horizontal, which it is not. In the same way $G$ is not a lower face, because of $X$. So $G$ is horizontal and contains some $q_v$. Let $\rho$ be the upper roof of $P\to Q$. The fiber over $q\in Q$ has length $\rho(q)+\rho(-q)$. If $\rho$ were affine on both $Q_S$ and $Q_{-S}$, then this length would be a nonnegative affine function on $Q_S$. It vanishes on $X$ and $-Y$, so it would vanish on $G$, although the fiber over $q_v$ is not a point. Thus $\rho$ is not affine on one of the two faces, nor on any larger face, and the number of cells there is odd and at least two. The same argument with $S=K$ gives the summand $2$ from $Q$ itself.
+\end{proof}
+
+\section{Cells at positive height}\label{positive}
+In this section $r\ge0$ is a concave piecewise affine function on a polytope $M$ with $r\not\equiv0$, and $\Sigma$ is the subdivision of $M$ into its domains of affinity and their faces. A nonempty face of $M$ is \emph{zero} if $r$ vanishes on it, and \emph{positive} otherwise. If $r$ vanishes at a relative interior point of a face, then the face is zero, by concavity. So the zero set of $r$ is the union of the zero faces. Every zero face is a cell. On a cell $C$ the function $r$ is affine and nonnegative, so its zeros form a face of $C$, possibly empty. This face is a cell, and it is a zero face of $M$. We call it the zero part of $C$. A cell or a vertex of $\Sigma$ is called positive if its zero part is empty.
+
+\begin{lemma}\label{links}
+\textup{(i)} The graph formed by the positive vertices of $\Sigma$ and the edges between them is connected and not empty. The same holds for the positive part of every cell that is not a zero face.
+
+\textup{(ii)} The sum of $(-1)^{\dim C}$ over the positive cells $C$ is $1$. In particular their number is odd.
+
+\textup{(iii)} Let $F$ be a nonempty zero face, let $n_F$ be the number of cells $C\ne F$ with zero part $F$, and let $\mu_F$ be the number of minimal elements in the set of positive faces of $M$ that contain $F$. Then $n_F$ is odd and $n_F\ge2\mu_F-1$.
+\end{lemma}
+\begin{proof}
+(i) Let $x$ be a positive vertex at which $r$ is not maximal. By concavity $r$ increases along the segment from $x$ to a maximizer. The segment starts in some cell $C$ that contains $x$, and $r$ is affine on $C$, so an edge of $C$ at $x$ leads to a higher vertex. Continuing, we reach the set where $r$ is maximal. This set is a cell, and the graph of a polytope is connected. The proof for a cell is the same.
+
+(ii) The alternating sum over all cells is $1$, the Euler characteristic of $M$. Let $F$ be a nonempty zero face. It is a proper face of $M$, so its link in $\Sigma$ is a ball, and $\sum_{C\supseteq F}(-1)^{\dim C}=0$. Multiply by $(-1)^{\dim F}$ and sum over all $F$. A cell with nonempty zero part $G$ is counted $\sum_{\0\ne F\le G}(-1)^{\dim F}=1$ times. So the cells with nonempty zero part contribute $0$ to the alternating sum.
+
+(iii) Let $x_0$ be a relative interior point of $F$, and let $r'$ be the directional derivative of $r$ at $x_0$. It is defined on the tangent cone $T$ of $M$ at $x_0$ and is nonnegative, concave, piecewise linear and positively homogeneous. It vanishes on the direction space $U_F$ of $F$, and superadditivity gives $r'(y+f)=r'(y)$ for $f\in U_F$. So it descends to $T/U_F$, a pointed cone. A section of this cone by a hyperplane that meets all its rays is a polytope $M_F$ whose faces correspond to the faces of $M$ that strictly contain $F$. Near $x_0$ the function $r$ equals $r'(x-x_0)$. Hence the cells of $r'$ on $M_F$ correspond to the cells of $\Sigma$ that strictly contain $F$, and the positive ones to those with zero part $F$. A positive face of $M$ that contains $F$ gives a positive face of $M_F$, since $r'(y-x_0)\ge r(y)$ by concavity, and the converse is clear. Now apply (i) and (ii) to $M_F$. Each minimal positive face has a positive vertex in its relative interior, and these vertices are distinct. A connected graph with at least $\mu_F$ vertices has at least $\mu_F-1$ edges.
+\end{proof}
+
+Now return to $P\to Q\to K$ and suppose that $Q$ has a flat section. The affine function takes opposite values at $v$ and $-v$, so it is linear, and a shear of $Q$ moves the section to height zero. So $q_v$ has height $0$ for every vertex $v$. The upper roof $r$ of $Q\to K$ is then nonnegative and vanishes at the vertices of $K$. It is not identically zero, as $\dim Q>\dim K$. A nonempty zero part contains a vertex of $K$, so $W$ is exactly the set of positive cells. Let $\mathcal Y$ be the set of positive faces of $K$. It is closed under passing to larger faces. A face $S$ satisfies $\dim P_S=\dim S+2$ if and only if $S\in\mathcal Y\cup(-\mathcal Y)$, and it is a point face of $Q\to K$ otherwise.
+
+\begin{lemma}\label{numbers}
+Let $Q$ have a flat section at height zero. Put $\xi=|\mathcal Y\cap(-\mathcal Y)|$, let $a$ be the number of minimal elements of $\mathcal Y$, and let $\Gamma=\frac12\sum(n_F-1)$, where $F$ runs over the nonempty zero faces of $K$. Then $g$ is odd, $\Gamma$ is an integer, and
+\begin{equation}\label{gamma}
+ g\ge2a-1,\qquad D=g-\xi+2\Gamma,\qquad \Gamma\ge\sum_F(\mu_F-1)\ge0 .
+\end{equation}
+If $W_0\ne\0$ and $k$ of the minimal elements of $\mathcal Y$ contain no member of $W_0$, then $s\ge2k$.
+\end{lemma}
+\begin{proof}
+The statements on $g$ and $\Gamma$ follow from Lemma~\ref{links}, since $\mu_F\ge1$ for every zero face. There are $N(K)-|\mathcal Y|$ zero faces, so
+\[
+ \sum_Sm_S=N(K)-|\mathcal Y|+g+\sum_Fn_F=2\big(N(K)-|\mathcal Y|\big)+g+2\Gamma .
+\]
+The number of point faces is $N(K)-2|\mathcal Y|+\xi$. Subtract this and $N(K)$, and use \eqref{D}.
+
+For the last claim, $W_0$ contains a vertex, since it is closed under passing to faces. Take a spanning tree of the graph of positive vertices, rooted at a vertex in $W_0$. Each of the $k$ minimal faces contains a positive vertex in its relative interior, which is not in $W_0$. The edge to its parent is not in $W_0$ either. These $k$ vertices and $k$ edges are distinct.
+\end{proof}
+
+\section{At most one pair of opposite positive facets}\label{one}
+We prove Theorem~\ref{parallel}(a). The hypothesis says that at most one pair $F,-F$ of facets has both members in $\mathcal Y$. By Lemma~\ref{reduce} we may assume $W_0\ne\0$. Let $S\in\mathcal Y\cap(-\mathcal Y)$ be a proper face. Every facet that contains $S$ lies in $\mathcal Y\cap(-\mathcal Y)$. So $S$ lies in only one facet, since no proper face lies in $F$ and in $-F$. Hence $S$ is this facet.
+
+If there is no such pair, then $\xi=1$, $D\ge g-1$ and $d\ge2$, so $3D+d\ge3g-1\ge2g$ and \eqref{goal} holds.
+
+Suppose that there is one pair $F,-F$. Then $\xi=3$ and $D\ge g-3$. The disjoint facets $F$ and $-F$ contain different minimal positive faces, so $g\ge3$. We have $d+2s\ge4$. Indeed $d\ge4$ if both $F$ and $-F$ contain a member of $W_0$, and otherwise $s\ge2$ by Lemma~\ref{numbers}. So $3D+d+2s-2g\ge g-5$, which proves \eqref{goal} if $g\ge5$. Let $g=3$. Then $W$ consists of a vertex $x\in F$, a vertex $y\in-F$ and the edge $e$ between them. We apply Lemma~\ref{exact} to $P\to Q$ and all point faces $W_0\cup(-W_0)$. Two labels of the same sign lie in the proper face $e$ or $-e$ of $Q$. For labels $X,-Y$ with $X,Y\in W_0$ we have to show that $X\cap Y=\0$ implies $X\vee(-Y)\ne Q$. The only disjoint pair is $\{x,y\}$, and $x,-y$ both lie in $Q_F$, while $y,-x$ lie in $Q_{-F}$. So $N(P)\ge3N(Q)\ge9N(K)$. \hfill$\square$
+
+\section{Positive faces of codimension at most two}\label{codim2}
+We prove Theorem~\ref{parallel}(b). Now all members of $\mathcal Y$ have codimension at most two. Let $q$ be the number of pairs $F,-F$ of facets that both lie in $\mathcal Y$, and $\ell$ the number of such pairs of ridges. By Section~\ref{one} we may assume $q\ge2$, and also $W_0\ne\0$.
+
+\paragraph{Words.} Represent each positive facet by a letter, opposite facets by opposite letters $x,-x$. A ridge lies in exactly two facets, and both are positive if the ridge is. We represent a minimal positive face by the set of positive facets that contain it. So the minimal positive faces are given by $a$ \emph{words} with one or two letters, one for a facet without positive ridges and two for a ridge. Every positive facet occurs in some word. Hence $q\le a$. Also $\xi=1+2q+2\ell$ and $2\ell\le a$.
+
+If a pair $F,-F$ in $\mathcal Y$ is not active, then one of its members contains no member of $W_0$, and neither does some minimal positive face in it. Each minimal positive face lies in at most two facets. So if $j$ pairs of facets are not active, then $s\ge2\lceil j/2\rceil\ge j$, and Lemma~\ref{active} gives
+\begin{equation}\label{lost}
+ d+2s\ge2+2(q-j)+2j=2+2q .
+\end{equation}
+Insert this, $D=g-\xi+2\Gamma$ and $g\ge2a-1$ into \eqref{goal}. It follows that \eqref{goal} holds if
+\begin{equation}\label{suffices}
+ a+3\Gamma>2q+3\ell .
+\end{equation}
+
+\paragraph{Bounds for $\Gamma$.} Let $A,B$ be different minimal positive faces. By \eqref{hanner}, $A\cap B\ne\0$ if and only if no facet contains $A$ and $-B$, that is, if and only if their words contain no pair of opposite letters. We call such words \emph{compatible}. If $A$ and $B$ meet, then $A\cap B$ is a zero face. Let $c$ be the number of components of the graph of compatible words. Then
+\begin{equation}\label{components}
+ \Gamma\ge a-c,\qquad c\le4,\qquad c\le3\ \text{ if }a\ne4 .
+\end{equation}
+For the first inequality connect, for every zero face $F$, the minimal positive faces that contain $F$ by a path with at most $\mu_F-1$ edges. The resulting graph has the same components. For the others choose a random sign for each pair of opposite letters. A word is the event that its letters are chosen. It has probability at least $\frac14$, and compatible words are events that can occur together, while incompatible words are disjoint events. So the unions of the events in different components are disjoint. If $c=4$, each union has probability exactly $\frac14$, so each component is a single word.
+
+If $\ell>0$, then
+\begin{equation}\label{degree}
+ \Gamma\ge2q-4 .
+\end{equation}
+To see this, let $u=\{x,y\}$ and $-u=\{-x,-y\}$ be opposite words of positive ridges. The two ridges are disjoint, so a zero face $F$ lies in at most one of them, and if it does it lies in at most $\mu_F-1$ other minimal positive faces. So the degrees of $u$ and $-u$ in the graph have sum at most $\Gamma$. There are $a-2$ other words. One of them is incompatible with $u$ if it contains $-x$ or $-y$, and with $-u$ if it contains $x$ or $y$. So the number of incompatible pairs is at most the number of occurrences of the letters $\pm x,\pm y$ in the other words. Those words have at most $2(a-2)$ letters, and the $2q-4$ letters of the other $q-2$ pairs all occur among them. So there are at most $2(a-2)-(2q-4)$ incompatible pairs, and the degrees sum to at least $2q-4$.
+
+Finally
+\begin{equation}\label{pairs}
+ 2q(q-1)\le a+\Gamma\tbinom q2 .
+\end{equation}
+The left side is the number of pairs of nonopposite facets among the $2q$ facets in $\mathcal Y\cap(-\mathcal Y)$. Two such facets $F,G$ meet, by \eqref{hanner}. If $F\cap G$ is positive, then it is a positive ridge, and different pairs give different ridges. If $F\cap G$ is zero, then $\mu_{F\cap G}\ge2$, because a unique minimal positive face over $F\cap G$ would lie in both $F$ and $G$. There are at most $\Gamma$ zero faces with $\mu\ge2$, and each of them lies in at most $q$ of the $2q$ facets.
+
+\begin{lemma}\label{types}
+If $q\ge2$, then \eqref{suffices} holds except possibly in two cases, both with $q=2$ and with four positive facets $\pm x,\pm y$ in total\textup{:}
+\begin{enumerate}\setlength\itemsep{1pt}
+\item[\textup{(A)}] exactly three of the ridges $\{\pm x,\pm y\}$ are positive, and $\Gamma=1$,
+\item[\textup{(B)}] all four ridges $\{\pm x,\pm y\}$ are positive, and $\Gamma\le2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Let $q\ge4$.} If $a=4$ then $q=4$, and \eqref{pairs} gives $\Gamma\ge4$, so the left side of \eqref{suffices} is at least $16>8+3\cdot2$. Let $a\ge5$, so $\Gamma\ge a-3$. If $\ell=0$, then $a+3\Gamma\ge4a-9>2q$, since $a\ge\max(q,5)$. If $\ell>0$, then $3\ell\le\frac32a$ and it suffices that $3\Gamma>2q+\frac12a$. By \eqref{degree} we have $\Gamma\ge\max(2q-4,a-3)$. The difference $3\max(2q-4,a-3)-2q-\frac12a$ is least at $a=2q-1$, where it is $3q-\frac{23}2>0$.
+
+\emph{Let $q=3$.} If $a\ge7$, then $3\Gamma\ge3(a-3)>6+\frac12a$. If $a\le5$, then \eqref{pairs} gives $a+3\Gamma\ge12$ and $\Gamma\ge3$. This suffices for $\ell\le1$, and for $\ell=2$ we have $a\ge4$ and $a+3\Gamma\ge13$. If $a=6$, then $\Gamma\ge3$, and \eqref{suffices} fails only if $\Gamma=\ell=3$. Then the words are $\pm u,\pm v,\pm w$ with two letters each, all six letters occur in them, and $c\ge3$ by \eqref{components}. Not all three pairs of words use the same two pairs of letters. Let $u$ and $w$ use different ones. They share exactly one pair of letters, so $u$ is compatible with exactly one of $\pm w$ and $-u$ with the other. This leaves at most two components among $\pm u,\pm w$. Also $v$ differs in this sense from $u$ or from $w$, so $v$ and $-v$ are compatible with some of these four words, and $c\le2$, a contradiction.
+
+\emph{Let $q=2$.} Then $\ell\le2$. If $a\ge5$, then $a+3\Gamma\ge4a-9\ge11>4+3\ell$. If $a\le4$ and $\Gamma\ge2$, then \eqref{suffices} holds unless $\ell=2$, $a=4$ and $\Gamma=2$, which is in case (B). Let $a\le4$ and $\Gamma\le1$. Then there is at most one zero face with $\mu\ge2$, and it lies in at most one of each pair of opposite facets. By the proof of \eqref{pairs}, at most one of the four ridges $\{\pm x,\pm y\}$ is zero. Suppose there is a positive facet $H$ other than $\pm x,\pm y$. It meets each of these four facets, and at most two of the intersections are zero. So there are at least two positive ridges in $H$ besides three others, contrary to $a\le4$. Thus $\pm x,\pm y$ are all the positive facets, and none of them is minimal. If all four ridges are positive we are in case (B). If one of them is zero, then $\Gamma\ge1$, and we are in case (A).
+\end{proof}
+A small program (\texttt{words.py}) confirms the lemma for all families of words on three pairs of letters and the numerical inequalities for $q<60$.
+
+\paragraph{Case (A).} Let the positive ridges be $A=\{x,y\}$, $B=\{x,-y\}$ and $C=\{-x,y\}$, and let $F=-A=\{-x,-y\}$ be the zero one. Then $C=-B$, $\xi=7$ and $D=g-5$. We claim $d+2s\ge8$. If $A,B,C$ all contain members of $W_0$, then the pairs $\pm x$, $\pm y$ and $B,C$ are active, and $d\ge8$. If two of them do, then $s\ge2$, and the two ridges lie in opposite facets, so $d\ge4$. If at most one does, then $s\ge4$. So $3D+d+2s-2g\ge g-7$, and it remains to treat $g=5$. (Lemma~\ref{numbers} gives $g\ge5$, and $g$ is odd.)
+
+Then there are three positive vertices $x_A,x_B,x_C$, one in the relative interior of each ridge, and two positive edges. By Lemma~\ref{links}(i), applied to $r$ on the facets $x$ and $y$, the edges are $x_Ax_B$ with carrier $x$ and $x_Ax_C$ with carrier $y$.
+
+We show that all these cells lie in one proper face of $Q$. We have $\mu_F=2$, since the two facets that contain $F$ are positive, and so $n_F=3$ by $\Gamma=1$. The polytope $M_F$ in the proof of Lemma~\ref{links}(iii) is a segment, so its three positive cells are its ends and the segment itself. Hence there is a cell $E$ of dimension $b$ with zero part $F$, and $E$ meets the facets $-x$ and $-y$ in cells of dimension $b-1$ with zero part $F$. These contain positive vertices, which can only be $x_C$ and $x_B$. If $x_A\notin E$, then $E$ is the convex hull of $F$, $x_B$ and $x_C$. As $\dim E=\dim F+2$, it is then a pyramid over a pyramid over $F$ and has the edge $x_Bx_C$, which is not one of the two positive edges. So $x_A\in E$, and $E$ contains all of $W$.
+
+We apply Lemma~\ref{exact} to all point faces of $P\to Q$. Labels of the same sign lie in $E$ or in $-E$. The disjoint pairs of cells in $W$ are the pairs of vertices, whose carriers are two of the ridges $A,B,C$, the pair $x_C$, $x_Ax_B$ with carriers $C$ and $x$, and the pair $x_B$, $x_Ax_C$ with carriers $B$ and $y$. In all cases the carriers are disjoint. So let $X,Y\in W_0$ be disjoint. By \eqref{hanner} a proper face $S$ of $K$ contains $\car X$ and $-\car Y$, so $X$ and $-Y$ lie in $Q_S$ and $X\vee(-Y)\ne Q$. Lemma~\ref{exact} gives $N(P)\ge3N(Q)\ge9N(K)$.
+
+\paragraph{Case (B), first bounds.} We call the four ridges $\{\pm x,\pm y\}$ corners. Any two of them are disjoint, and $\xi=9$. We claim
+\begin{equation}\label{twelve}
+ d+2s\ge12 .
+\end{equation}
+Suppose that all corners contain members of $W_0$. Then both pairs of opposite corners are active. By Lemma~\ref{active} there is a corner in each pair whose preimage in $Q$ carries at least three upper cells of $P\to Q$. These two corners lie in three different facets, so with $Q$ itself there are six such horizontal faces, and $d\ge12$. If exactly three corners contain members of $W_0$, then the pairs $\pm x$, $\pm y$ and one pair of corners are active, so $d\ge8$, and $s\ge2$. If exactly two do, then $d\ge4$ and $s\ge4$. Otherwise $s\ge6$ and $d\ge2$.
+
+For each of the four facets take a shortest path of positive edges in it from the positive vertices of one of its corners to those of the other. It exists by Lemma~\ref{links}(i), and its inner vertices lie in no corner. Join the ends of these paths inside the corners by paths of positive edges, possibly of length zero. This gives a simple cycle of positive edges with at least four vertices. So $g\ge8$, and $g\ge9$ since $g$ is odd. By \eqref{twelve},
+\[
+ 3D+d+2s-2g\ge3(g-9+2\Gamma)+12-2g=g+6\Gamma-15 ,
+\]
+which proves \eqref{goal} if $\Gamma\ge1$ or $g\ge15$.
+
+Let $\Gamma=0$ and $g\le13$. A polytope of dimension three or more has at least $15$ nonempty faces, so all positive cells have dimension at most two. Let $e$ be the number of positive edges. By Lemma~\ref{links}(ii) the numbers of vertices and polygons in $W$ sum to $e+1$, so $g=2e+1$ and $4\le e\le6$. We have to show that
+\begin{equation}\label{need}
+ d+2s\ge27-g=2(13-e).
+\end{equation}
+
+\paragraph{A cycle in one cell.} Since $\Gamma=0$, for every nonempty zero face $F$ there is exactly one cell $C_F\ne F$ with zero part $F$. If $F\subsetneq H$ are zero faces, then $C_F\subseteq C_H$. To see this, note that $H$ is a proper face of $C_H$, so $C_H$ has a face $G$ that covers $F$ and does not lie in $H$. The zero part $G\cap H$ of $G$ is a proper face of $G$ that contains $F$, so it is $F$, and $G=C_F$.
+
+There is a pair of zero facets $H,-H$. Indeed the only positive facets are $\pm x,\pm y$, and two pairs of facets do not bound a polytope of dimension $b\ge3$. Here $b\ge3$ because the positive ridges are not vertices. Each corner $R$ meets $H$, since otherwise $R\subseteq-H$ by \eqref{hanner}, and $-H$ would be positive. The zero face $F=R\cap H$ lies in the positive face $R$. Lemma~\ref{links}(iii) for $r$ on $R$ gives a cell in $R$ with zero part $F$, and this must be $C_F$. So $C_F\subseteq R$. As $C_F\subseteq C_H$, the cell $C_H$ contains a positive vertex in every corner.
+
+The cell $C_H$ meets the facets $\pm x,\pm y$ and the corners in faces of $C_H$, and the positive parts of their graphs are connected by Lemma~\ref{links}(i). So the construction above gives a simple cycle of positive edges in $C_H$. It has $k\le e$ edges. Choose one vertex of the cycle in each corner, as its representative. They cut the cycle into four arcs, each in one of the facets $\pm x,\pm y$. At least $8-k$ of the arcs are single edges.
+
+Let $I\subseteq W$ consist of the four representatives and all arcs that are single edges. So $|I|\ge12-k\ge12-e$. The carrier of a representative is its corner, and the carrier of such an edge is its facet. So the carriers of two members of $I$ meet if and only if the members themselves meet. All members of $I$ lie in the proper face $C_H$ of $Q$. As in case (A), the set $(I\cap W_0)\cup-(I\cap W_0)$ satisfies the condition of Lemma~\ref{exact} for $P\to Q$. Hence $d\ge2|I\cap W_0|\ge2(|I|-s)$. This proves \eqref{need} if $|I|\ge13-e$.
+
+Now let $|I|=12-e$. Then $k=e$, and exactly $8-e$ arcs are single edges. The other $e-4$ arcs have together $e-(8-e)=2(e-4)$ edges and hence two each. The cycle contains all positive edges and, by connectedness, all positive vertices. So there are $e$ positive vertices, and hence exactly one positive polygon $B$, whose boundary is the cycle. Let $f_x,f_y$ be the linear functionals that are $1$ on the facets $x,y$ and $-1$ on $-x,-y$. The affine map $(f_x,f_y)$ sends the four representatives to $(\pm1,\pm1)$, so it is injective on the plane of the cell $B$. It sends all vertices of $B$ to the boundary of the square $[-1,1]^2$, since they lie in the four facets. Because $B$ is mapped into the square and contains preimages of its corners, its image is the square, and $B$ has exactly four vertices. So $e=4$, and $W$ consists of $B$, its four edges and its four vertices. The members of $W$ other than $B$ form $I$, all of them lie in $B$, and $B$ is a proper face of $Q$. So all point faces $W_0\cup(-W_0)$ of $P\to Q$ satisfy the condition of Lemma~\ref{exact}, and $N(P)\ge3N(Q)\ge9N(K)$. This completes the proof of Theorem~\ref{parallel}. \hfill$\square$
+
+\section{Heights over the vertices, and the case of dimension four}\label{four}
+We prove Theorem~\ref{ridges}. The fibers over vertices are nondegenerate segments, and $b\ge4$, so edges have codimension at least three. For an edge $S$ of $K$ the polytope $P_S$ has dimension two and contains the segments over both ends. If they were not parallel, the direction space of $P_S$ would contain the whole kernel, and $\dim P_S$ would be $3$. The graph of $K$ is connected, so all these segments are parallel to one line $L$. Let $Q=P/L$, and let $h(v)$ be the height of $q_v$ over the vertex $v$ of $K$. Then $h(-v)=-h(v)$. For every nonempty face $S$ of codimension at least three, $P_S/L$ has dimension $\dim S$, so $S$ is a point face of $Q\to K$ and $h$ is affine on the vertices of $S$. If $h$ is linear, then $Q$ has a flat section, and Theorem~\ref{parallel}(b) proves the bound. In particular this proves Theorem~\ref{ridges} for $b\ge5$, by the following lemma.
+
+\begin{lemma}
+Let $h$ be an odd function on the vertices of a Hanner polytope $K$ that is affine on the vertices of every two-dimensional face. Then $h$ is the restriction of a linear function.
+\end{lemma}
+\begin{proof}
+This is clear for segments and parallelograms, where every odd function is linear. We use induction on the dimension. Let $K=K_1\times K_2$. For edges $vv'$ of $K_1$ and $ww'$ of $K_2$ the product is a two-dimensional face, so $h(v,w)-h(v',w)-h(v,w')+h(v',w')=0$. Since the graphs are connected, this holds for all vertices, and $h(v,w)=h_1(v)+h_2(w)$. Taking odd parts in each variable, we may assume that $h_1$ and $h_2$ are odd. They are affine on two-dimensional faces, and induction applies. Let $K=K_1\oplus K_2$. The two-dimensional proper faces of $K_i$ are faces of $K$, and if $\dim K_i\le2$ nothing is needed. So $h$ is linear on the vertices of $K_1$ and on those of $K_2$, and the two linear functions add up to one on the direct sum.
+\end{proof}
+
+It remains to treat $b=4$ when $h$ is not linear. Vertices and edges of $K$ are point faces of $Q\to K$. We forget $P$ and show that $3D\ge2g$, which implies \eqref{goal}. Let $g_S$ be the number of cells in $W$ with carrier $S$, so $g=\sum_Sg_S$.
+
+\paragraph{A local estimate.} We call a face $S$ of $K$ \emph{bent} if $h$ is not affine on its vertices. Then
+\begin{equation}\label{bent}
+ 3(m_S-1)-2g_S\ge\begin{cases}6&\text{if $S$ is bent},\\0&\text{for every }S.\end{cases}
+\end{equation}
+If $m_S=1$ then $S$ is a cell and $g_S=0$. If $m_S\ge3$ then the left side is at least $m_S-3\ge0$. Let $S$ be bent. Every vertex of $S$ lies in a cell of dimension $\dim S$ in $S$, and no such cell contains all vertices of $S$. So at least two of them contain vertices, and $m_S-g_S\ge2$. If $m_S\ge5$, then the left side is at least $m_S+1\ge6$. If $m_S=3$, then a hyperplane cuts $S$ into two cells, and the third cell is the wall between them. If the wall contained no vertex of $S$, then some edge of $S$ would have its ends strictly on different sides, because the graph of $S$ is connected. But this edge is a point face and thus a cell, and it lies in neither of the two cells. So the wall contains a vertex, and $g_S=0$.
+
+\paragraph{Prisms.} Let $S$ be a facet $[-1,1]\times\Delta$ with a triangle $\Delta$ whose vertices are $1,2,3$, and let $h(t,i)=ta_i$ with $a_1<a_2<a_3$. Then
+\begin{equation}\label{prism}
+ 3(m_S-1)-2g_S\ge12 .
+\end{equation}
+Consider a cell of dimension three in $S$. The roof is given on it by an affine function that is at least $h$ at all vertices of $S$, with equality at those in the cell. Write it as $ct+\beta_i$ over the edge $[-1,1]\times\{i\}$. If the cell contains $(1,1)$, then $\beta_1=a_1-c$ and $-c+\beta_1\ge-a_1$, so $c\le a_1$. If it contains $(-1,3)$, then likewise $c\ge a_3$. If it contains both $(\pm1,2)$, then $c=a_2$. The edges of $S$ are cells. So there is a cell of dimension three that contains the edge from $(1,1)$ to $(1,2)$, and another one that contains the edge $[-1,1]\times\{2\}$. The link of $(1,2)$ in $S$ is a ball, so the two are connected by a sequence of cells of dimension three that contain $(1,2)$, any two consecutive ones sharing a wall that contains $(1,2)$. At the first step from a cell that contains $(1,1)$ to one that does not, the wall does not contain $(-1,2)$, since a cell with $(1,1)$ and $(\pm1,2)$ would have $c\le a_1$ and $c=a_2$. In the same way there is a wall that contains $(-1,2)$ and not $(1,2)$. Together with the three cells of dimension three these are five cells with carrier $S$ that contain vertices, so $m_S-g_S\ge5$ and the left side of \eqref{prism} is $m_S-3+2(m_S-g_S)\ge12$.
+
+\paragraph{The base polytopes.} In dimensions two and three the Hanner polytopes are, up to linear maps, the square, the cube $[-1,1]^3$ and the octahedron. So in dimension four they are the cross-polytope, the bipyramid $[-1,1]^3\oplus[-1,1]$, the prism over the octahedron and the cube $[-1,1]^4$. We may subtract a linear function from $h$, multiply $h$ by a positive number and apply symmetries of $K$. Odd functions on the vertices of a cross-polytope are linear. By \eqref{D},
+\begin{equation}\label{sumup}
+ 3D-2g=\sum_S\big(3(m_S-1)-2g_S\big)-3\,\#\{\text{point faces of }K\},
+\end{equation}
+and bent faces are not point faces. So $3D\ge2g$ if at least $27$ of the $81$ faces are bent, since then $6\cdot27\ge3\cdot54$.
+
+\emph{Bipyramid.} The odd functions on $\{-1,1\}^3$ are spanned by $x_1,x_2,x_3$ and $x_1x_2x_3$. After subtracting a linear function and scaling, $h=x_1x_2x_3$ on the cube and $h=0$ at the two apices.
+
+\emph{Prism over the octahedron.} The vertices are $(t,\pm e_i)$ with $t=\pm1$. For fixed $i$ the odd functions of the two signs are spanned by the signs themselves. So after subtracting a linear function, $h(t,\pm e_i)=ta_i$. If two of the $a_i$ are equal, then after subtracting a multiple of $t$, scaling and symmetries $(a_1,a_2,a_3)=(0,0,1)$. If the $a_i$ are distinct, then the twelve squares $[-1,1]\times$edge, the two octahedra and $K$ are bent. The other eight facets satisfy \eqref{prism}. So there are at most $81-23=58$ point faces, and \eqref{sumup} is at least $15\cdot6+8\cdot12-3\cdot58=12$.
+
+\emph{Cube.} After subtracting a linear function, $h(x)=x_1x_2x_3x_4\sum_i\lambda_ix_i$. The reflection $x_i\mapsto\varepsilon_ix_i$ multiplies $\lambda_i$ by $\varepsilon_i\prod_j\varepsilon_j$, and all sign patterns arise in this way. So let $\lambda_i\ge0$, not all zero. Then $K$ and all eight facets are bent. The square on which $x_i,x_j$ are fixed is bent if and only if $\lambda_ix_j+\lambda_jx_i\ne0$. So a pair $i,j$ with $\lambda_i\ne\lambda_j$ gives four bent squares, and a pair with $\lambda_i=\lambda_j>0$ gives two. If two or three of the $\lambda_i$ are nonzero, or if all four are positive but not all equal, this gives at least $18$ bent squares, and $27$ bent faces in total. The remaining cases, after scaling and symmetries, are $h=x_1x_2x_3$ and $h=x_1x_2x_3x_4(x_1+x_2+x_3+x_4)$.
+
+\paragraph{A contact estimate.} Four functions $h$ remain, listed in Table~\ref{table}. Let $\Omega$ be the upper subdivision of the polytope spanned by the points $(v,h(v))$ alone. We identify the nonempty cells of $\Omega$ and the nonempty faces of $K$ with their sets of vertices. For $F\in\Omega$ let $\kappa_F=1$ if some cell of $\Sigma$ contains all vertices of $F$, and $\kappa_F=0$ otherwise. Such a cell need not have $F$ as a face. For a nonempty face $S$ of $K$ and $F\in\Omega$ with $F\subseteq S$ put
+\[
+ e_{S,F}=\sum_{G\in\Omega,\ F\subseteq G\subseteq S}(-1)^{\dim G-\dim F}\kappa_G .
+\]
+\begin{lemma}\label{contact}
+$\displaystyle\sum_{S,F}|e_{S,F}|\le\sum_S(m_S-g_S)$.
+\end{lemma}
+\begin{proof}
+Let $C\in\Sigma$ contain a vertex of $K$. The affine function that gives the roof on $C$ is at least $h$ at all vertices of $K$, with equality exactly at the vertices in $C$, if we choose one that exposes $C$. So the vertices of $K$ in $C$ form a member $V(C)$ of $\Omega$. Fix $S$, and for $F\in\Omega$, $F\subseteq S$, let $e'_{S,F}$ be the sum of $(-1)^{\dim S-\dim C}$ over the cells $C$ with $\car C=S$ and $V(C)=F$. We claim that for all these $F$
+\[
+ \sum_{G\in\Omega,\ F\subseteq G\subseteq S}e'_{S,G}=\kappa_F .
+\]
+The left side is the sum of $(-1)^{\dim S-\dim C}$ over the cells $C$ with carrier $S$ that contain $F$. If $\kappa_F=0$ there are none. Otherwise there is a least cell $C_0$ that contains $F$, and $C_0\subseteq S$. If $\car C_0\ne S$, then the link of $C_0$ in the subdivision of $S$ is a ball, and the cells in question are its cells off the boundary. If $\car C_0=S$, then the link is a sphere, possibly empty, and we have to add $C_0$ itself. In both cases the signed sum is $1$. This proves the claim. The interval between $F$ and $G$ in $\Omega$ is an interval in the face lattice of the polytope $G$, so M\"obius inversion gives $e'_{S,F}=e_{S,F}$. Finally $\sum_F|e'_{S,F}|$ is at most the number of cells with carrier $S$ that contain a vertex of $K$.
+\end{proof}
+
+\paragraph{Certificates.} For the four functions we show that
+\begin{equation}\label{omega}
+ \sum_{S,F}|e_{S,F}|\ge|\Omega| .
+\end{equation}
+We know two things about $\kappa$. It is $1$ on the vertices and edges of $K$, which are cells of $\Sigma$, and it is decreasing with respect to inclusion. For integers $y_{S,F}\in\{-1,0,1\}$ and $z_{G,F}\ge0$, the latter for all $G\in\Omega$ and facets $F$ of $G$, we have
+\[
+ \sum_{S,F}|e_{S,F}|\ \ge\ \sum_{S,F}y_{S,F}e_{S,F}+\sum_{G,F}z_{G,F}(\kappa_G-\kappa_F)=\sum_{F\in\Omega}c_F\kappa_F\ \ge\ \sum_{F\in\Omega_1}c_F+\sum_{F\in\Omega\setminus\Omega_1}\min(0,c_F),
+\]
+where $\Omega_1$ is the set of vertices and edges of $K$ and the integers $c_F$ are computed from $y$ and $z$. The repository contains $y$ and $z$ for each of the four functions, for which the right side is exactly $|\Omega|$. They were found with a linear programming solver, which is not needed to check them.
+
+Every point face of $K$ belongs to $\Omega$, since the horizontal functional that exposes it can be tilted. So the number of point faces is at most the number $z^*$ of nonempty faces of $K$ that belong to $\Omega$. By \eqref{D}, Lemma~\ref{contact} and \eqref{omega},
+\[
+ D\ \ge\ g+|\Omega|-81-z^* .
+\]
+By Table~\ref{table} the right side is at least $g$, and $D\ge g$ implies $3D\ge2g$. This proves Theorem~\ref{ridges}.~$\square$
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}llrrr@{}}\toprule
+$K$&$h$&$|\Omega|$&$z^*$&$|\Omega|-81-z^*$\\\midrule
+cube&$x_1x_2x_3$&141&60&0\\
+cube&$x_1x_2x_3x_4(x_1+x_2+x_3+x_4)$&159&60&18\\
+prism over the octahedron&$t$ at $(t,\pm e_3)$, else $0$&143&62&0\\
+bipyramid over the cube&$x_1x_2x_3$, and $0$ at the apices&143&62&0\\\bottomrule
+\end{tabular}
+\caption{The four functions $h$ that need a certificate.}\label{table}
+\end{table}
+
+\section{What was checked by computer}\label{checks}
+The proof depends on a computation only for the inequality \eqref{omega} and the numbers in Table~\ref{table}. The repository
+\begin{center}\url{https://github.com/macklpgr/hanner-lifts-two}\end{center}
+has the integer certificates and two checkers that share no code. Both construct $\Omega$ from the coordinates and use only integers or rational numbers. The other programs are tests. They compute face lattices from random vertices in exact arithmetic.
+\begin{itemize}\setlength\itemsep{1pt}
+\item For $540$ random centrally symmetric polytopes $P$ of dimension $4$ or $5$ and $56$ of dimension $6$, with parallel segments over the vertices and a flat section, one program checks Lemmas~\ref{reduce}, \ref{active} and~\ref{numbers}, and if (a) or (b) holds also the inequality \eqref{goal} and the bound for $N(P)$. This was the case for all but $20$ of those of dimension $6$. The program also goes through $576$ polytopes over the cube with three or four positive ridges, which include case (B) with $g=9$.
+\item For $120$ random lifts $Q$ of the cube, the prism and the bipyramid of dimension four with nonlinear heights, a second program checks $3D\ge2g$, the bounds \eqref{bent} and \eqref{prism}, and $\sum(m_S-g_S)\ge|\Omega|$ for the functions in Table~\ref{table}. It also counts the faces of nine polytopes $P$ over such $Q$.
+\end{itemize}
+No test found a violation. There is no formal proof of the results of this paper.
+
+\section*{Contributions and use of AI}
+The mathematics was found and written by AI systems run by Mack Grenfell. GPT-6.3 Astra, working in Codex, found the theorems, the proofs and the certificates. Claude Opus~5.6 checked every step again, shortened the proofs in Sections~\ref{one} and~\ref{codim2}, wrote the second checker and the random tests, and wrote this text. No person has checked the proofs, and the paper has not been peer reviewed.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{dl} J.~A.~De Loera, E.~Fang, S.~Guo, J.~Lu, S.~Morales, Y.~Yao and H.~Zheng. A short certified proof of Kalai's $3^d$ conjecture in dimension five. Preprint, 2026. \arx{2612.32282}.
+\bibitem{fp} M.~Grenfell. Faces of centrally symmetric fiber products and projections. \href{https://hexagonmath.org/2612.10287}{Hexagon 2612.10287}, 2026.
+\bibitem{hl} M.~Grenfell. One-dimensional lifts of Hanner polytopes. \href{https://hexagonmath.org/2612.10342}{Hexagon 2612.10342}, 2026.
+\bibitem{kalai} G.~Kalai. The number of faces of centrally-symmetric polytopes. \emph{Graphs and Combinatorics} \textbf{5} (1989), 389--391. \href{https://doi.org/10.1007/BF01788696}{doi 10.1007/BF01788696}.
+\bibitem{kit} K.~Kitamura. Kalai's $3^d$ conjecture in dimension five. Manuscript and Lean proof, 11 October 2026. \url{https://github.com/KitaKen1/kalai-three-pow-five}.
+\bibitem{swz} R.~Sanyal, A.~Werner and G.~M.~Ziegler. On Kalai's conjectures concerning centrally symmetric polytopes. \emph{Discrete Comput. Geom.} \textbf{41} (2009), 183--198. \arx{0708.3661}.
+\end{thebibliography}
+\end{document}
