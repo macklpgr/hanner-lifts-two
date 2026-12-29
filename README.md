@@ -1,5 +1,7 @@
 # Two-dimensional lifts of Hanner polytopes with segments over the vertices
 
+[Hexagon 2612.10436](https://hexagonmath.org/2612.10436) · [interactive page](https://onlytheorems.com/paper/hanner-lifts-two)
+
 In 1989 Gil Kalai conjectured that a centrally symmetric convex polytope of dimension d has at least 3^d nonempty faces, counting the polytope itself. It is open from dimension six on. This paper proves it for some polytopes that have a Hanner polytope as a shadow two dimensions lower. Cubes and cross-polytopes are examples of Hanner polytopes.
 
 Let P be centrally symmetric of dimension b + 2, and let a linear projection map it onto a Hanner polytope K of dimension b.
